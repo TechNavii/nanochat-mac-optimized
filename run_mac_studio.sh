@@ -25,6 +25,21 @@
 set -e  # Exit on any error
 
 # -----------------------------------------------------------------------------
+# Verify we're in the correct directory (must contain nanochat/ folder)
+# -----------------------------------------------------------------------------
+if [ ! -d "nanochat" ] || [ ! -f "nanochat/__init__.py" ]; then
+    echo "ERROR: This script must be run from the nanochat repository root."
+    echo "       (the directory containing the 'nanochat/' folder)"
+    echo ""
+    echo "Current directory: $(pwd)"
+    echo ""
+    echo "Please run:"
+    echo "  cd /path/to/nanochat"
+    echo "  ./run_mac_studio.sh"
+    exit 1
+fi
+
+# -----------------------------------------------------------------------------
 # Configuration (can be overridden via command line)
 # -----------------------------------------------------------------------------
 # Training quality levels (M3 Ultra benchmarks: ~650 iterations/minute):
