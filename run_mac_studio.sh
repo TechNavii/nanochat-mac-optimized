@@ -19,7 +19,7 @@
 #   Quick mode:  ~20 minutes (basic responses)
 #   Default:     ~1.5-2 hours (functional conversations)
 #   Extended:    ~4-6 hours (better quality)
-#   Extreme:     ~10-14 hours (high quality, overnight run)
+#   Extreme:     ~16-20 hours (high quality, near nanochat defaults)
 # =============================================================================
 
 set -e  # Exit on any error
@@ -31,7 +31,7 @@ set -e  # Exit on any error
 #   --quick:    ~20 min, basic model for testing
 #   default:    ~1.5-2 hours, FUNCTIONAL model, can hold conversations
 #   --extended: ~4-6 hours, BETTER quality model with more coherent responses
-#   --extreme:  ~10-14 hours, HIGH quality model (overnight run recommended)
+#   --extreme:  ~16-20 hours, HIGH quality model (near nanochat defaults)
 
 DEPTH=6                    # Model depth (layers). 4=tiny, 6=small, 8=medium, 12=large
 MAX_SEQ_LEN=1024           # Context length
@@ -80,14 +80,15 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --extreme)
-            # Extreme mode: High quality, overnight training
+            # Extreme mode: Near nanochat defaults, overnight training
+            # d12 model (~194M params) with ratio ~10 (2B tokens)
             EXTREME_MODE=true
-            DEPTH=10                 # Larger model (~110M params)
-            BASE_ITERATIONS=150000   # ~600M tokens, ratio ~5.5 for d10 (~4 hours)
-            MID_ITERATIONS=60000     # ~240M tokens (~1.5 hours)
-            SFT_ITERATIONS=20000     # ~30 min
+            DEPTH=12                 # Larger model (~194M params)
+            BASE_ITERATIONS=500000   # ~2B tokens, ratio ~10 for d12 (~13 hours)
+            MID_ITERATIONS=100000    # ~400M tokens (~2.5 hours)
+            SFT_ITERATIONS=30000     # ~1 hour
             TOKENIZER_CHARS=2000000000
-            DATA_SHARDS=160          # ~16GB, enough for 600M+ tokens
+            DATA_SHARDS=200          # ~20GB, enough for 2B+ tokens
             shift
             ;;
         --depth)
@@ -109,7 +110,7 @@ while [[ $# -gt 0 ]]; do
             echo "  (default)         Standard training (~1.5-2 hours), functional model"
             echo "  --quick           Quick mode (~20 min), basic responses"
             echo "  --extended        Extended training (~4-6 hours), better quality"
-            echo "  --extreme         Extreme training (~10-14 hours), high quality (overnight)"
+            echo "  --extreme         Extreme training (~16-20 hours), near nanochat defaults"
             echo ""
             echo "Custom Options:"
             echo "  --depth N            Model depth/layers (default: 6)"
@@ -120,14 +121,14 @@ while [[ $# -gt 0 ]]; do
             echo "Examples:"
             echo "  $0                              # Standard (~1.5-2 hrs)"
             echo "  $0 --extended                   # Better quality (~4-6 hrs)"
-            echo "  $0 --extreme                    # High quality (~10-14 hrs, overnight)"
+            echo "  $0 --extreme                    # High quality (~16-20 hrs)"
             echo "  $0 --depth 8 --base-iterations 50000  # Custom"
             echo ""
-            echo "Training tokens (ratio = tokens/params, need 1+ for basic, 5+ for good):"
+            echo "Training tokens (ratio = tokens/params, need 1+ for basic, 10+ for good):"
             echo "  Quick:    d4, ~32M tokens (ratio ~1.9)"
             echo "  Default:  d6, ~160M tokens (ratio ~2.6)"
             echo "  Extended: d8, ~420M tokens (ratio ~4.6)"
-            echo "  Extreme:  d10, ~840M tokens (ratio ~7.6)"
+            echo "  Extreme:  d12, ~2B tokens (ratio ~10, near Chinchilla optimal)"
             exit 0
             ;;
         *)
@@ -166,7 +167,7 @@ if $QUICK_MODE; then
 elif $EXTENDED_MODE; then
     echo "  Mode:             EXTENDED (better quality, ~4-6 hrs)"
 elif $EXTREME_MODE; then
-    echo "  Mode:             EXTREME (high quality, ~10-14 hrs overnight)"
+    echo "  Mode:             EXTREME (high quality, ~16-20 hrs)"
 else
     echo "  Mode:             STANDARD (functional model, ~1.5-2 hrs)"
 fi
