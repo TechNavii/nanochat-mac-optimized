@@ -124,7 +124,8 @@ class Attention(nn.Module):
         v = self.c_v(x).reshape(B, T, self.n_kv_head, self.head_dim)
         
         # Apply RoPE
-        offset = cache[0].shape[1] if cache is not None else 0
+        # cache shape is (B, n_kv_heads, seq_len, head_dim), so seq_len is at index 2
+        offset = cache[0].shape[2] if cache is not None else 0
         q = self.rope(q, offset=offset)
         k = self.rope(k, offset=offset)
         
