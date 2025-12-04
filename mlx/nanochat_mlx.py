@@ -286,8 +286,8 @@ class Nanochat(nn.Module):
             
             # Sample or argmax
             if temperature > 0:
-                probs = mx.softmax(logits, axis=-1)
-                next_token = mx.random.categorical(probs)
+                # mx.random.categorical expects logits, not probabilities
+                next_token = mx.random.categorical(logits)
             else:
                 next_token = mx.argmax(logits, axis=-1)
             
