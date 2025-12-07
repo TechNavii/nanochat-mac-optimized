@@ -77,6 +77,41 @@ python -m scripts.chat_cli -p "Hello, who are you?"
 | `--extended` | ~4-6 hrs | d8 (92M) | 420M | Better |
 | `--extreme` | ~10-14 hrs | d10 (110M) | 840M | High |
 
+## Training Time by Chip
+
+**Standard Mode (d6, ~61M params)**
+
+| Chip             | GPU TFLOPS | Est. Total Time |
+|------------------|------------|-----------------|
+| **M3 Ultra**     | ~27        | **~1.0-1.5h**   |
+| M4 Max (40-core) | 18.4       | ~1.5-2.2h       |
+| M3 Max (40-core) | 16.4       | ~1.7-2.5h       |
+| M4 Pro           | 9.2        | ~3-4.5h         |
+| M3 Pro           | 7.4        | ~3.5-5h         |
+| M4/M3 (base)     | ~4.3       | ~6-9h           |
+
+**Extended Mode (d8, ~91M params)**
+
+| Chip             | GPU TFLOPS | Est. Total Time |
+|------------------|------------|-----------------|
+| **M3 Ultra**     | ~27        | **~4-5h**       |
+| M4 Max (40-core) | 18.4       | ~6-7.5h         |
+| M3 Max (40-core) | 16.4       | ~7-8h           |
+| M4 Pro           | 9.2        | ~12-15h         |
+| M3 Pro           | 7.4        | ~15-18h         |
+| M4/M3 (base)     | ~4.3       | ~24-30h         |
+
+**Extreme Mode (d12, ~186M params)**
+
+| Chip             | GPU TFLOPS | Est. Total Time    |
+|------------------|------------|--------------------|
+| **M3 Ultra**     | ~27        | **65h** (actual)   |
+| M4 Max (40-core) | 18.4       | ~96h (~4 days)     |
+| M3 Max (40-core) | 16.4       | ~108h (~4.5 days)  |
+| M4 Pro           | 9.2        | ~192h (~8 days)    |
+| M3 Pro           | 7.4        | ~238h (~10 days)   |
+| M4/M3 (base)     | ~4.3       | ~400h+ (~17 days)  |
+
 ## Benchmark Results (M3 Ultra, 512GB RAM)
 
 ```
